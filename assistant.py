@@ -78,7 +78,7 @@ def build_conversation(agent_id, api_key, overrides, transcript, text_mode, on_e
         callback_agent_response_correction=lambda orig, fixed: transcript.correct_last_agent_turn(orig, fixed),
         callback_user_transcript=on_user,
         callback_latency_measurement=transcript.add_ping,
-        callback_end_session=on_end,
+        callback_disconnect=lambda details: on_end(),
     )
 
 

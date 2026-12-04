@@ -35,6 +35,7 @@ The SDK's built-in latency callback reports network ping, not how long the assis
    - Set its language to **Turkish**.
    - Set its **First message** to the opening line shown by `python assistant.py --dry-run`.
    - Under **Agent settings → Security**, turn on **Enable authentication** and, under Overrides, **System prompt**. The questions and interviewer behaviour are sent from Python as a system-prompt override; the server rejects overrides the agent has not enabled.
+   - For `--text` mode, also enable the **Text only** override. Without it the agent stays in voice mode, waits for audio to detect the end of your turn, and never replies to typed messages.
    - On a paid plan you can also enable the First message and Agent language overrides and run with `--override-first-message`, so that both come from `interview.json` as well.
 2. **Install** (Python 3.10+; PyAudio provides microphone access):
    ```bash
