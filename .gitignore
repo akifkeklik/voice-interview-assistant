@@ -1,0 +1,12 @@
+# Secrets: only .env.example belongs in the repo
+.env
+.env.*
+!.env.example
+
+# Personal interview recordings and feedback
+transcripts/
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

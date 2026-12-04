@@ -1,0 +1,34 @@
+{
+  "role": "Junior AI Engineer",
+  "company": "a mid-sized product company",
+  "language": "tr",
+  "num_questions": 5,
+  "interviewer_name": "Deniz",
+  "question_bank": {
+    "Makine öğrenmesi temelleri": [
+      "Overfitting nedir, bir modelde olduğunu nasıl anlarsın ve nasıl azaltırsın?",
+      "Train, validation ve test setlerini neden ayırırız? Test setini erken kullanırsak ne olur?",
+      "Precision ve recall arasındaki farkı bir örnekle anlatır mısın?",
+      "Linear regression hangi durumlarda yetersiz kalır?"
+    ],
+    "LLM ve üretken yapay zeka": [
+      "RAG nedir ve hangi problemi çözer?",
+      "Bir LLM uygulamasında halüsinasyonu azaltmak için neler yaparsın?",
+      "Prompt engineering ile fine-tuning arasında nasıl seçim yaparsın?",
+      "Embedding nedir ve semantik aramada nasıl kullanılır?"
+    ],
+    "Python ve mühendislik": [
+      "Bir API anahtarını kodda nasıl güvenli tutarsın?",
+      "Eksik veya tekrar eden veriyle karşılaştığında nasıl bir yol izlersin?",
+      "Yazdığın bir veri işleme kodunun doğru çalıştığından nasıl emin olursun?"
+    ],
+    "Sistem tasarımı": [
+      "Sesli bir asistanın gecikmesini nasıl ölçer ve azaltırsın?",
+      "Bir modeli kullanıcılara sunduktan sonra performansını nasıl izlersin?"
+    ],
+    "Davranışsal": [
+      "Zorlandığın bir teknik problemi ve nasıl çözdüğünü anlatır mısın?",
+      "Bilmediğin yeni bir teknolojiyi kısa sürede nasıl öğrenirsin?"
+    ]
+  }
+}
