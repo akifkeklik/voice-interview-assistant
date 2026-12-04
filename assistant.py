@@ -14,6 +14,7 @@ import argparse
 import os
 import sys
 import threading
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -82,11 +83,35 @@ def build_conversation(agent_id, api_key, overrides, transcript, text_mode, on_e
     )
 
 
-def run_voice(conversation, ended):
+def flush_pending_input():
+    """Drop keypresses typed before the session started (e.g. an extra Enter from a paste)."""
+    try:
+        import msvcrt
+
+        while msvcrt.kbhit():
+            msvcrt.getwch()
+    except ImportError:
+        try:
+            import termios
+        except ImportError:
+            return
+        try:
+            termios.tcflush(sys.stdin, termios.TCIFLUSH)
+        except (termios.error, ValueError):
+            pass  # stdin is not a terminal
+
+
+def run_voice(conversation, ended, grace_s=3.0):
+    flush_pending_input()
     print("\nKonuşma başladı. Mikrofona konuş; bitirmek için Enter'a bas.\n")
+    started = time.monotonic()
 
     def wait_for_enter():
-        input()
+        while True:
+            input()
+            # An Enter in the first seconds is almost always left over from launching.
+            if time.monotonic() - started >= grace_s:
+                break
         ended.set()
 
     threading.Thread(target=wait_for_enter, daemon=True).start()
