@@ -32,8 +32,10 @@ The SDK's built-in latency callback reports network ping, not how long the assis
 ## Setup
 
 1. **Create an agent** at [elevenlabs.io/app/agents](https://elevenlabs.io/app/agents) (a blank agent is fine). Then:
-   - Set its language to Turkish, or add Turkish as an additional language, and pick a multilingual voice.
-   - Under **Security → Overrides**, enable **System prompt**, **First message** and **Language**. Without these, the agent ignores the interview settings sent from Python.
+   - Set its language to **Turkish**.
+   - Set its **First message** to the opening line shown by `python assistant.py --dry-run`.
+   - Under **Agent settings → Security**, turn on **Enable authentication** and, under Overrides, **System prompt**. The questions and interviewer behaviour are sent from Python as a system-prompt override; the server rejects overrides the agent has not enabled.
+   - On a paid plan you can also enable the First message and Agent language overrides and run with `--override-first-message`, so that both come from `interview.json` as well.
 2. **Install** (Python 3.10+; PyAudio provides microphone access):
    ```bash
    python -m venv .venv

@@ -32,6 +32,11 @@ def parse_args():
     p.add_argument("--dry-run", action="store_true", help="print the prompt and exit without calling any API")
     p.add_argument("--seed", type=int, help="seed for question selection (same seed, same questions)")
     p.add_argument("--no-feedback", action="store_true", help="skip the Gemini feedback step")
+    p.add_argument(
+        "--override-first-message",
+        action="store_true",
+        help="also send the first message and language (paid plans; enable both overrides first)",
+    )
     return p.parse_args()
 
 
@@ -121,15 +126,14 @@ def main():
     agent_id = require_env("ELEVENLABS_AGENT_ID")
     api_key = os.getenv("ELEVENLABS_API_KEY")  # optional for public agents
 
-    # These override the agent's dashboard settings for this one session. The agent
-    # must allow them: Agent > Security > Overrides (system prompt, first message, language).
-    overrides = {
-        "agent": {
-            "prompt": {"prompt": system_prompt},
-            "first_message": first_message,
-            "language": config.language,
-        }
-    }
+    # Override the agent's system prompt for this session (Agent settings > Security >
+    # Overrides > System prompt must be enabled). The opening line and language come
+    # from the dashboard: first-message overrides are not available on the free plan,
+    # and the server rejects any override the agent has not enabled.
+    overrides = {"agent": {"prompt": {"prompt": system_prompt}}}
+    if args.override_first_message:
+        overrides["agent"]["first_message"] = first_message
+        overrides["agent"]["language"] = config.language
 
     transcript = Transcript(questions)
     ended = threading.Event()
